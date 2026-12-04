@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --primary: #4a80f0;
+  --primary-dark: #3b6cd8;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --field-bg: #f3f5f8;
+  --field-border: #e2e6ec;
+  --icon: #9aa3b0;
+  --duration: 0.6s;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  /* esconde o card enquanto ele está fora da tela */
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  height: 75px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.topbar-icons {
+  display: flex;
+  gap: 14px;
+}
+
+.topbar-icons button {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+}
+
+/* ---------- Stage (onde os cards ficam empilhados) ---------- */
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 56px);
+  padding: 32px 16px;
+  overflow: hidden;
+}
+
+.card {
+  grid-area: 1 / 1;
+  /* os dois ocupam o mesmo lugar */
+  width: 100%;
+  max-width: 340px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 24px 30px;
+  box-shadow: 0 10px 30px rgba(30, 50, 90, 0.12);
+  text-align: center;
+  transition: transform var(--duration) cubic-bezier(0.65, 0, 0.35, 1),
+    opacity var(--duration) ease;
+}
+
+/* Estados de posição */
+.card.is-active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.card.is-left {
+  transform: translateX(-130vw);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card.is-right {
+  transform: translateX(130vw);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reposiciona o card sem animar (usado pelo JS) */
+.card.no-transition {
+  transition: none !important;
+}
+
+.card h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ---------- Campos ---------- */
+.field {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 38px 0 14px;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+}
+
+.field input:focus {
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(74, 128, 240, 0.15);
+}
+
+.field .ico {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--icon);
+  pointer-events: none;
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  color: var(--primary);
+  text-decoration: none;
+  margin: 2px 0 12px;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Botão ---------- */
+.btn-primary {
+  width: 100%;
+  height: 40px;
+  margin-top: 8px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(74, 128, 240, 0.35);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Textos de troca ---------- */
+.switch-text {
+  margin-top: 16px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.switch-text a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Divisor e social ---------- */
+.divider {
+  position: relative;
+  margin: 14px 0 10px;
+  height: 1px;
+  background: var(--field-border);
+}
+
+.divider span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 0 8px;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.social-label {
+  font-size: 10px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.social button {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s, color 0.15s;
+}
+
+.social button:hover {
+  transform: translateY(-2px);
+  color: var(--primary);
+}
+
+.social svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Stepper (Esqueceu a senha) ---------- */
+.stepper {
+  list-style: none;
+  display: flex;
+  margin: 0 0 20px;
+  counter-reset: step;
+}
+
+.stepper-item {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--muted);
+  text-align: center;
+  counter-increment: step;
+  transition: color 0.3s;
+}
+
+.stepper-item::before {
+  content: counter(step);
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+/* linha que liga ao passo anterior */
+.stepper-item:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--field-border);
+  transition: background 0.4s;
+}
+
+.stepper-item.active {
+  color: var(--text);
+}
+
+.stepper-item.active::before {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.stepper-item.active::after {
+  background: var(--primary);
+}
+
+/* passos já concluídos mostram um check */
+.stepper-item.active:not(.current)::before {
+  content: "✓";
+}
+
+.stepper-item.current {
+  font-weight: 700;
+}
+
+.stepper-item.current::before {
+  box-shadow: 0 0 0 4px rgba(74, 128, 240, 0.18);
+}
+
+/* ---------- Painéis dos passos ---------- */
+.step-panel {
+  display: none;
+}
+
+.step-panel.is-visible {
+  display: block;
+  animation: stepIn 0.35s ease both;
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-text {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.step-text strong {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.success-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(74, 128, 240, 0.12);
+  color: var(--primary);
+}
+
+.success-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---------- Botão desabilitado / carregando ---------- */
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.social button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Toast (mensagens) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  background: var(--text);
+  color: #fff;
+  font-size: 12px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 10;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.is-error {
+  background: #d93a3a;
+}
+
+.toast.is-success {
+  background: #1f9d55;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 400px) {
+  .card {
+    padding: 24px 18px 26px;
+  }
+}

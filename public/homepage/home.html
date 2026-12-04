@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verve Hall — Início</title>
+  <link rel="icon" type="image/png" href="/img/verve-hall-logo.png">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="logo" href="#/" aria-label="Verve Hall — início"><img class="logo__img" src="/img/verve-hall-logo.png" alt="Verve Hall"></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span data-icon="menu"></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#/" class="is-active" aria-current="page">Início</a>
+      <a href="#eventos" data-route="eventos">Eventos</a>
+      <a href="#ingressos" data-route="ingressos">Meus Ingressos</a>
+      <a href="#" data-route="casa">Sobre a Casa</a>
+      <a href="#" data-route="contato">Contato</a>
+    </nav>
+    <div class="nav__r">
+      <button class="icon-btn" id="btnSearch" aria-label="Pesquisar"><span data-icon="search"></span></button>
+      <div class="pop-wrap">
+        <button class="icon-btn" id="btnNotif" aria-label="Notificações" aria-expanded="false"><span data-icon="bell"></span></button>
+        <div class="pop" id="popNotif" hidden><p class="muted">Nenhuma notificação por enquanto.</p></div>
+      </div>
+      <div class="pop-wrap">
+        <button class="user" id="btnUser" aria-expanded="false"><span class="avatar" id="avatar">V</span><span id="userName">Olá, visitante</span></button>
+        <div class="pop" id="popUser" hidden></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main"><div id="v-home">
+  <section class="hero" aria-labelledby="heroT">
+    <div class="hero__c">
+      <span class="chip">EXPERIÊNCIAS QUE FICAM NA MEMÓRIA</span>
+      <h1 id="heroT">Viva a música<br>ao vivo</h1>
+      <p>Descubra os principais shows e eventos, garanta seu ingresso e viva experiências inesquecíveis no Verve Hall.</p>
+      <div class="hero__b">
+        <a class="btn btn--p" href="#eventos" data-route="eventos">Ver eventos →</a>
+        <a class="btn btn--g" href="#ingressos" data-route="ingressos">Meus ingressos</a>
+      </div>
+    </div>
+  </section>
+
+  <form class="search" id="searchForm" role="search" novalidate>
+    <label class="f"><span>O QUE VOCÊ PROCURA?</span><input id="fQ" type="search" placeholder="Buscar artista ou evento" maxlength="80" autocomplete="off"></label>
+    <label class="f"><span>DATA</span><input id="fDate" type="date"></label>
+    <label class="f"><span>CATEGORIA</span>
+      <select id="fCat"><option value="">Todas as categorias</option></select></label>
+    <div class="search__b">
+      <button type="button" class="link" id="btnClear" hidden>Limpar</button>
+      <button type="submit" class="btn btn--p">Buscar</button>
+    </div>
+  </form>
+
+  <section class="sec" id="eventos" aria-labelledby="evT">
+    <div class="sec__h"><h2 id="evT">Próximos eventos</h2><a href="#" data-route="eventos">Ver todos →</a></div>
+    <div class="grid3" id="events" aria-live="polite"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="photosT">
+    <div class="sec__h"><h2 id="photosT">Eventos na Verve Hall</h2></div>
+    <div class="photo-grid">
+      <figure class="photo-card"><img src="/img/events/event-show.jpg" alt="Cantora se apresentando em um show ao vivo" loading="lazy"><figcaption>Shows ao vivo</figcaption></figure>
+      <figure class="photo-card"><img src="/img/events/event-dj.jpg" alt="DJ tocando para o público da Verve Hall" loading="lazy"><figcaption>DJ sets</figcaption></figure>
+      <figure class="photo-card"><img src="/img/events/event-live.jpg" alt="Artista cantando para o público em um evento" loading="lazy"><figcaption>Experiências musicais</figcaption></figure>
+      <figure class="photo-card"><img src="/img/events/event-conference.jpg" alt="Palestrante em evento realizado em auditório" loading="lazy"><figcaption>Eventos especiais</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" aria-labelledby="catT">
+    <h3 id="catT" class="small-h">Categorias</h3>
+    <div class="cats" id="cats" role="group" aria-label="Filtrar por categoria"></div>
+  </section>
+
+  <div class="two">
+    <section class="sec" id="ingressos" aria-labelledby="tkT">
+      <div class="sec__h"><h2 id="tkT">Meus ingressos</h2><a href="#" data-route="ingressos">Ver todos →</a></div>
+      <div id="tickets" aria-live="polite"></div>
+    </section>
+    <section class="sec" aria-labelledby="hwT">
+      <div class="sec__h"><h2 id="hwT">Como funciona</h2></div>
+      <ol class="how">
+        <li><span class="how__i" data-icon="search"></span><b>Encontre o evento</b><small>Explore shows e experiências.</small></li>
+        <li><span class="how__i" data-icon="ticket"></span><b>Compre online</b><small>Pagamento rápido e seguro.</small></li>
+        <li><span class="how__i" data-icon="qr"></span><b>Apresente o QR Code</b><small>Seu ingresso direto no celular.</small></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="rvT">
+    <div class="sec__h"><h2 id="rvT">Quem viveu, recomenda</h2><a href="#" data-route="avaliacoes">Ver avaliações →</a></div>
+    <div class="grid3" id="reviews" aria-live="polite"></div>
+  </section>
+</div><div id="view" class="view" hidden></div></main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <a class="logo logo--w" href="#/" aria-label="Verve Hall — início"><img class="logo__img" src="/img/verve-hall-logo.png" alt="Verve Hall"></a>
+    <nav aria-label="Rodapé"><a href="#" data-route="eventos">Eventos</a><a href="#" data-route="ingressos">Ingressos</a><a href="#" data-route="casa">A Casa</a><a href="#" data-route="contato">Contato</a></nav>
+    <div class="social"><a data-social="instagram" aria-label="Instagram"><span data-icon="ig"></span></a><a data-social="tiktok" aria-label="TikTok"><span data-icon="tt"></span></a><a data-social="youtube" aria-label="YouTube"><span data-icon="yt"></span></a></div>
+  </div>
+</footer>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="script/home.js"></script>
+<script type="module" src="script/main.js"></script>
+</body>
+</html>

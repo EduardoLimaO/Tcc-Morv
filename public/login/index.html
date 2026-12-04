@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verve Hall - Entrar</title>
+  <link rel="icon" type="image/png" href="/img/verve-hall-logo.png" />
+  <link rel="stylesheet" href="style/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="img/Logotipo_VERVE_HALL_com_Explosão_Radial-removebg-preview.png" class="logo" alt="">
+    </a>
+    <div class="topbar-icons">
+      <button aria-label="Perfil">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- TELA DE LOGIN -->
+    <section class="card is-active" id="login-card">
+      <h1>Entrar</h1>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <input type="email" placeholder="Seu Email" required />
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3z" opacity=".0"/><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.5 2 7.5 5.2L19.5 7z"/></svg>
+        </div>
+        <div class="field">
+          <input type="password" placeholder="Senha" required />
+          <i class="ico toggle-password fa-solid fa-eye"></i>
+        </div>
+        <a href="#" class="forgot js-switch" data-target="forgot-card">Esqueceu a senha?</a>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+
+      <p class="switch-text">Ainda não tem conta? <a href="#" class="js-switch" data-target="register-card">Registrar</a></p>
+
+      <div class="divider"><span>ou</span></div>
+      <p class="social-label">Entre com</p>
+      <div class="social">
+        <button type="button" class="social-btn" data-provider="apple" aria-label="Apple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.200-.8-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.800.8 3.100.8c1.300 0 2.100-1.200 2.900-2.400.9-1.400 1.300-2.700 1.300-2.800 0 0-2.500-1-2.500-4ZM14 5.300c.7-.8 1.100-1.900 1-3-1 0-2.100.7-2.800 1.500-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.6 2.800-1.400Z"/></svg></button>
+        <button type="button" class="social-btn" data-provider="google" aria-label="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.2 10.2v3.900h5.500c-.2 1.400-1.700 4-5.500 4a6 6 0 0 1 0-12c1.900 0 3.200.8 3.900 1.500l2.700-2.600A9.700 9.700 0 0 0 12.200 2.300a9.800 9.800 0 1 0 0 19.600c5.700 0 9.400-4 9.400-9.600 0-.6-.1-1.100-.2-1.600z"/></svg></button>
+        <button type="button" class="social-btn" data-provider="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.600 19.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 12 2z"/></svg></button>
+      </div>
+    </section>
+
+    <!-- TELA DE REGISTRO -->
+    <section class="card is-right" id="register-card">
+      <h1>Registro</h1>
+      <form id="register-form" novalidate>
+        <div class="field">
+          <input type="text" placeholder="Nome Completo" required />
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.200"/><path d="M4 21c0-4 3.600-6 8-6s8 2 8 6z"/></svg>
+        </div>
+        <div class="field">
+          <input type="email" placeholder="Seu Email" required />
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.500 2 7.500 5.200L19.500 7z"/></svg>
+        </div>
+        <div class="field">
+          <input type="text" placeholder="CPF" inputmode="numeric" maxlength="14" id="cpf" required />
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-3 8h6c0-1.700-1.300-2.500-3-2.500S5 14.300 5 16Zm9-7v1.500h5V9Zm0 3v1.500h5V12Z"/></svg>
+        </div>
+        <div class="field">
+          <input type="password" placeholder="Senha" required />
+          <i class="ico toggle-password fa-solid fa-eye"></i>
+        </div>
+        <div class="field">
+          <input type="password" placeholder="Confirme Senha" required />
+          <i class="ico toggle-password fa-solid fa-eye"></i>
+        </div>
+        <button type="submit" class="btn-primary">Registrar-se</button>
+      </form>
+
+      <p class="switch-text">Já tem uma conta? <a href="#" class="js-switch" data-target="login-card">Login</a></p>
+
+      <div class="divider"><span>ou</span></div>
+      <p class="social-label">cadastre-se com</p>
+      <div class="social">
+        <button type="button" class="social-btn" data-provider="apple" aria-label="Apple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.400 2-3.500 2.100-3.600-1.100-1.700-2.900-1.900-3.500-1.900-1.500-.2-2.900.9-3.700.9-.8 0-1.900-.9-3.200-.8-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.800.8 3.100.8c1.300 0 2.100-1.200 2.900-2.400.9-1.400 1.300-2.700 1.300-2.800 0 0-2.500-1-2.500-4ZM14 5.300c.7-.8 1.100-1.900 1-3-1 0-2.100.7-2.800 1.500-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.6 2.800-1.400Z"/></svg></button>
+        <button type="button" class="social-btn" data-provider="google" aria-label="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.200 10.200v3.900h5.500c-.2 1.400-1.700 4-5.500 4a6 6 0 0 1 0-12c1.900 0 3.200.8 3.900 1.500l2.700-2.600A9.700 9.700 0 0 0 12.200 2.300a9.800 9.800 0 1 0 0 19.600c5.700 0 9.400-4 9.400-9.600 0-.6-.1-1.100-.2-1.600z"/></svg></button>
+        <button type="button" class="social-btn" data-provider="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.600 19.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 12 2z"/></svg></button>
+      </div>
+    </section>
+    <!-- TELA DE ESQUECEU A SENHA -->
+    <section class="card is-right" id="forgot-card">
+      <h1>Esqueceu a senha?</h1>
+
+      <div class="contains-inline">
+        <ol class="stepper stepper-horizontal" id="stepper">
+          <li class="stepper-item active current">Email</li>
+          <li class="stepper-item">Confirmar</li>
+          <li class="stepper-item">Nova senha</li>
+          <li class="stepper-item">Concluir</li>
+        </ol>
+      </div>
+
+      <!-- Passo 1: informar email -->
+      <div class="step-panel is-visible" data-step="1">
+        <p class="step-text">Informe o email da sua conta e enviaremos um link para redefinir a senha.</p>
+        <form id="forgot-form" novalidate>
+          <div class="field">
+            <input type="email" id="forgot-email" placeholder="Seu Email" required />
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.5 2 7.5 5.2L19.5 7z"/></svg>
+          </div>
+          <button type="submit" class="btn-primary">Enviar link</button>
+        </form>
+      </div>
+
+      <!-- Passo 2: confirmar email -->
+      <div class="step-panel" data-step="2">
+        <p class="step-text">Enviamos um link para <strong id="sent-email"></strong>. Abra seu email e clique no link para continuar.</p>
+        <button type="button" class="btn-primary" id="resend-btn">Reenviar email</button>
+        <button type="button" class="btn-primary" id="demo-link-btn" hidden>Simular clique no link (demo)</button>
+      </div>
+
+      <!-- Passo 3: nova senha (aberto pelo link do email) -->
+      <div class="step-panel" data-step="3">
+        <p class="step-text">Crie uma nova senha para <strong id="reset-email-label"></strong>.</p>
+        <form id="reset-form" novalidate>
+          <div class="field">
+            <input type="password" placeholder="Nova Senha" required />
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0h8V8a4 4 0 0 0-8 0Z"/></svg>
+          </div>
+          <div class="field">
+            <input type="password" placeholder="Confirme a Nova Senha" required />
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0h8V8a4 4 0 0 0-8 0Z"/></svg>
+          </div>
+          <button type="submit" class="btn-primary">Salvar nova senha</button>
+        </form>
+      </div>
+
+      <!-- Passo 4: concluído -->
+      <div class="step-panel" data-step="4">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.500 4.500L19 7.500"/></svg>
+        </div>
+        <p class="step-text">Senha alterada com sucesso! Agora você já pode entrar com a nova senha.</p>
+        <button type="button" class="btn-primary js-switch" data-target="login-card">Ir para o login</button>
+      </div>
+
+      <p class="switch-text">Lembrou da senha? <a href="#" class="js-switch" data-target="login-card">Voltar ao login</a></p>
+    </section>
+  </main>
+
+
+  <!-- TELA DE USUÁRIO JÁ CONECTADO -->
+<section class="card is-right" id="already-logged-card">
+
+  <h1>Você já está conectado!</h1>
+
+  <p class="step-text">
+    Sua conta já está conectada ao Verve Hall.
+    Você não precisa fazer login novamente.
+  </p>
+
+  <button
+    type="button"
+    class="btn-primary"
+    id="go-home-btn">
+    Voltar para o Verve Hall
+  </button>
+
+</section>
+
+
+  <!-- Firebase (versão compat, funciona sem servidor) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="script/script.js"></script>
+</body>
+</html>
