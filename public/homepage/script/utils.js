@@ -35,7 +35,9 @@ export function h(tag, attrs = {}, ...kids) {
 }
 export const withIcon = (n, cls = "") => { const s = h("span", { class: cls }); s.innerHTML = icon(n); return s; };
 
-export const safeUrl = (u) => (typeof u === "string" && /^(https?:\/\/|\/|[\w.-]+\/)/i.test(u) && !/^javascript:/i.test(u) ? u : "");
+export const safeUrl = (u) => (typeof u === "string" &&
+  (/^(https?:\/\/|\/|[\w.-]+\/)/i.test(u) || /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/i.test(u)) &&
+  !/^javascript:/i.test(u) ? u : "");
 
 const MESES = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
 const DIAS = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];

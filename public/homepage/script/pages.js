@@ -39,13 +39,59 @@ const pages = {
     const e = await api.evento(id);
     const d = parseDate(e.inicio), img = safeUrl(e.imagem_url) || fallbackImage(e.id);
     const open = !["cancelado", "esgotado", "encerrado"].includes(String(e.status || "").toLowerCase());
+    const lots = Array.isArray(e.lotes) ? e.lotes : [];
+    const lot = h("select", { "aria-label": "Lote e setor", disabled: !lots.length },
+      ...lots.map((item) => h("option", { value: item.id }, `${item.nome} · ${item.setor} · ${brl(item.preco)} (${item.estoque_disponivel} disponíveis)`)));
     const qty = h("select", { "aria-label": "Quantidade" }, ...[1, 2, 3, 4, 5, 6].map((n) => h("option", { value: n }, `${n} ingresso${n > 1 ? "s" : ""}`)));
-    const buy = h("button", { class: "btn btn--p", type: "button", disabled: !open }, open ? "Comprar ingresso" : "Indisponível");
+    const buy = h("button", { class: "btn btn--p", type: "button", disabled: !open || !lots.length }, open && lots.length ? "Reservar ingresso" : "Indisponível");
     buy.addEventListener("click", async () => {
       if (!user()) { toast("Entre na sua conta para comprar."); setTimeout(() => (location.href = ROUTES.login), 900); return; }
       buy.disabled = true;
-      try { await api.reservar(await token(), e.id, +qty.value); toast("Reserva registrada!"); location.hash = "#/ingressos"; }
-      catch { toast("Não foi possível concluir agora. Tente novamente."); buy.disabled = false; }
+      try {
+        const reservation = await api.reservar(await token(), e.id, +qty.value, +lot.value);
+        const order = reservation?.pedido;
+        if (!order?.id || order.status !== "pendente") throw new Error("A API não confirmou a criação do pedido pendente.");
+        lot.disabled = true;
+        qty.disabled = true;
+        const notice = h("p", { class: "demo-note", role: "note" },
+          `Pagamento simulado (ambiente de demonstração). Nenhuma cobrança real. Pedido ${order.codigo}, total ${brl(order.total)}, status pendente.`);
+        const finish = h("button", { class: "btn btn--p", type: "button" }, "Concluir pagamento simulado");
+        const cancel = h("button", { class: "btn btn--o", type: "button" }, "Cancelar reserva");
+        const actions = h("div", { class: "buy" }, finish, cancel);
+        finish.addEventListener("click", async () => {
+          finish.disabled = true;
+          cancel.disabled = true;
+          try {
+            const result = await api.confirmarPagamentoSimulado(await token(), order.id);
+            if (result?.pedido?.status !== "pago" || result?.pagamento_simulado !== true) {
+              throw new Error("A etapa de pagamento simulado não foi concluída.");
+            }
+            toast("Pagamento simulado concluído (ambiente de demonstração). Nenhuma cobrança real foi feita.");
+            location.hash = "#/ingressos";
+          } catch (err) {
+            toast(err.message || "Não foi possível concluir a demonstração.");
+            finish.disabled = false;
+            cancel.disabled = false;
+          }
+        });
+        cancel.addEventListener("click", async () => {
+          finish.disabled = true;
+          cancel.disabled = true;
+          try {
+            await api.cancelarPedido(await token(), order.id);
+            toast("Reserva cancelada; o estoque foi liberado.");
+            location.hash = "#/eventos";
+          } catch (err) {
+            toast(err.message || "Não foi possível cancelar a reserva.");
+            finish.disabled = false;
+            cancel.disabled = false;
+          }
+        });
+        buy.replaceWith(notice, actions);
+      } catch (err) {
+        toast(err.message || "Não foi possível criar a reserva.");
+        buy.disabled = false;
+      }
     });
     el.replaceChildren(h("a", { class: "link", href: "#/eventos" }, "← Voltar aos eventos"),
       h("article", { class: "detail" },
@@ -57,7 +103,8 @@ const pages = {
           e.local ? h("p", { class: "meta" }, withIcon("pin"), " ", [e.local, e.cidade].filter(Boolean).join(" • ")) : null,
           e.descricao ? h("p", {}, e.descricao) : null,
           e.preco_inicial != null ? h("p", { class: "meta" }, "a partir de ", h("b", { class: "price" }, brl(e.preco_inicial))) : null,
-          h("div", { class: "buy" }, qty, buy))));
+          e.is_demo ? h("p", { class: "demo-note", role: "note" }, "Evento demonstrativo; agenda e disponibilidade precisam ser confirmadas pela Verve Hall.") : null,
+          h("div", { class: "buy" }, lot, qty, buy))));
   },
 
   async ingressos(el) {
@@ -77,14 +124,35 @@ const pages = {
     const list = (await api.avaliacoes(30)).filter((r) => r?.comentario);
     const nota = h("select", { "aria-label": "Nota" }, ...[5, 4, 3, 2, 1].map((n) => h("option", { value: n }, "★".repeat(n))));
     const txt = h("textarea", { rows: 3, maxlength: 500, required: true, placeholder: "Conte como foi sua experiência" });
-    const form = user()
-      ? h("form", { class: "form", onsubmit: async (e) => {
+    let form;
+    if (user()) {
+      const purchases = (await api.ingressos(await token(), 100, false))
+        .filter((ticket) => ["valido", "usado"].includes(ticket.status));
+      if (purchases.length) {
+        const ticket = h("select", { required: true },
+          h("option", { value: "", selected: true }, "Selecione o ingresso"),
+          ...purchases.map((item) => {
+            const date = parseDate(item.inicio);
+            return h("option", { value: item.id }, `${item.titulo} · ${date ? longWhen(date) : "Data a confirmar"} · ${item.codigo}`);
+          }));
+        form = h("form", { class: "form", onsubmit: async (e) => {
           e.preventDefault();
-          if (txt.value.trim().length < 10) return toast("Escreva pelo menos 10 caracteres.");
-          try { await api.enviarAvaliacao(await token(), { nota: +nota.value, comentario: txt.value.trim() }); toast("Obrigado pela avaliação!"); txt.value = ""; }
-          catch { toast("Não foi possível enviar agora. Tente novamente."); }
-        } }, h("h2", {}, "Deixe sua avaliação"), field("Nota", nota), field("Comentário", txt), h("button", { class: "btn btn--p", type: "submit" }, "Enviar"))
-      : loginBox("Entre na sua conta para avaliar.");
+          if (!ticket.value || txt.value.trim().length < 10) return toast("Selecione um ingresso e escreva pelo menos 10 caracteres.");
+          try {
+            await api.enviarAvaliacao(await token(), { ingresso_id: +ticket.value, nota: +nota.value, comentario: txt.value.trim() });
+            toast("Obrigado pela avaliação!");
+            txt.value = "";
+          } catch (err) {
+            toast(err.message || "Não foi possível enviar a avaliação.");
+          }
+        } }, h("h2", {}, "Deixe sua avaliação"), field("Ingresso comprado", ticket), field("Nota", nota), field("Comentário", txt),
+        h("button", { class: "btn btn--p", type: "submit" }, "Enviar"));
+      } else {
+        form = stateBox("Para avaliar, é necessário ter um pedido de demonstração concluído.", "Explorar eventos", goEvents);
+      }
+    } else {
+      form = loginBox("Entre na sua conta para avaliar.");
+    }
     el.replaceChildren(head("Quem viveu, recomenda"),
       h("div", { class: "grid3" }, ...(list.length ? list.map(reviewCard) : [stateBox("Ainda não há avaliações.")])), form);
   },

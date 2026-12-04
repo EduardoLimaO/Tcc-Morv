@@ -336,7 +336,7 @@ cpf.addEventListener("input", () => {
 async function salvarPerfilNoMySQL(user, nome, cpfValor) {
   const idToken = await user.getIdToken();
 
-  const resposta = await fetch("api/perfil.php", {
+  const resposta = await fetch(`${window.VH_API_BASE}perfil.php`, {
     method: "POST",
 
     headers: {

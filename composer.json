@@ -1,0 +1,14 @@
+{
+  "name": "verve-hall/api",
+  "description": "API PHP do Verve Hall",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "endroid/qr-code": "^4.8"
+  }
+}

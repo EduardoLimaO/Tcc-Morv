@@ -5,10 +5,10 @@ import { h, withIcon, safeUrl, parseDate, dayMonth, longWhen, brl, toast, stateB
 const box = () => document.getElementById("events");
 const catLabel = (slug) => CATEGORIES.find((c) => c.slug === slug)?.label || slug || "Evento";
 const localEventImages = [
-  "/img/events/event-show.jpg",
-  "/img/events/event-dj.jpg",
-  "/img/events/event-live.jpg",
-  "/img/events/event-conference.jpg"
+  "/img/events/optimized/event-show.jpg",
+  "/img/events/optimized/event-dj.jpg",
+  "/img/events/optimized/event-live.jpg",
+  "/img/events/optimized/event-conference.jpg"
 ];
 export const fallbackImage = (id) => {
   const hash = [...String(id ?? "")].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
@@ -33,6 +33,9 @@ export function card(ev) {
       d ? h("div", { class: "date" }, h("b", {}, dayMonth(d).dia), dayMonth(d).mes) : null),
     h("div", { class: "card__b" },
       h("span", { class: "tag" }, catLabel(ev.categoria)),
+      Number(ev.is_demo) === 1 || ev.is_demo === true
+        ? h("span", { class: "tag tag--demo" }, "Evento demonstrativo")
+        : null,
       h("h3", {}, h("a", { href: ROUTES.evento(ev.id) }, ev.titulo)),
       d ? h("div", { class: "meta" }, withIcon("cal"), " ", longWhen(d)) : null,
       ev.local ? h("div", { class: "meta" }, withIcon("pin"), " ", [ev.local, ev.cidade].filter(Boolean).join(" • ")) : null,
@@ -56,7 +59,9 @@ export async function loadEvents(filters) {
   const my = ++token, el = box();
   el.replaceChildren(...skeletons(3));
   try {
-    const all = await api.eventos(filters);
+    const user = window.vhAuth?.user;
+    const idToken = user ? await window.vhAuth.getToken() : null;
+    const all = await api.eventos(filters, idToken);
     if (my !== token) return;
     // Regra de negócio: nunca oferecer compra de evento cancelado/esgotado/encerrado.
     const list = buyable(all);

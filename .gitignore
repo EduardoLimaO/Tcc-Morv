@@ -64,6 +64,8 @@ node_modules/
 
 # dotenv environment variables file
 .env
+/api/config.php
+/vendor/
 
 # dataconnect generated files
 .dataconnect

@@ -6,5 +6,8 @@ return [
   'db_name' => 'verve_hall',
   'db_user' => 'SEU_USUARIO_MYSQL',
   'db_password' => 'SUA_SENHA_MYSQL',
-  'firebase_project_id' => 'SEU_PROJECT_ID_FIREBASE',
+  'firebase_project_id' => 'vervehall',
+  'site_origins' => [
+    'https://vervehall.web.app',
+  ],
 ];

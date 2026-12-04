@@ -1,16 +1,23 @@
-/* Configuração central da Home. Tudo que muda entre ambientes fica aqui.
-   Em produção (Firebase Hosting) o PHP NÃO roda: defina window.VH_API_BASE antes de carregar main.js
-   apontando para o servidor PHP, ex.: <script>window.VH_API_BASE="https://api.seudominio.com/api/"</script> */
-export const API_BASE = window.VH_API_BASE || "/api/";
+/* A URL absoluta da hospedagem PHP fica centralizada em /api-config.js. */
+export const API_BASE = window.VH_API_BASE;
+if (!/^https:\/\//i.test(API_BASE || "")) {
+  throw new Error("VH_API_BASE deve conter a URL HTTPS absoluta da API PHP.");
+}
 
-// Endpoints PROPOSTOS (ainda não existem no backend atual: só api/perfil.php existe).
 export const ENDPOINTS = {
   eventos: "eventos.php",
+  categorias: "categorias.php",
   avaliacoes: "avaliacoes.php",
   ingressos: "meus_ingressos.php",
   favoritos: "favoritos.php",
   reservas: "reservas.php",
-  contato: "contato.php"
+  pagamentos: "pagamentos_simulados.php",
+  pedidos: "pedidos.php",
+  contato: "contato.php",
+  perfil: "perfil.php",
+  notificacoes: "notificacoes.php",
+  propostaB2b: "proposta_b2b.php",
+  ingresso: "ingresso.php"
 };
 
 // Destinos de navegação. Páginas ainda não criadas ficam como "#" e avisam o usuário.
