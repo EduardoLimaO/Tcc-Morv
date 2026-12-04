@@ -1,7 +1,7 @@
 /* Páginas internas (renderizadas em #view pelo roteador de main.js). */
 import { api } from "./api.js";
 import { ROUTES, CATEGORIES, CONTACT } from "./config.js";
-import { h, withIcon, safeUrl, parseDate, longWhen, brl, toast, stateBox, skeletons } from "./utils.js";
+import { h, withIcon, safeUrl, parseDate, longWhen, brl, toast, stateBox, errorStateBox, skeletons } from "./utils.js";
 import { card, buyable, fallbackImage } from "./events.js";
 import { ticketCard } from "./tickets.js";
 import { card as reviewCard } from "./reviews.js";
@@ -131,7 +131,6 @@ export async function render(name, arg, params, el) {
   try { await pages[name](el, arg, params); }
   catch (err) {
     console.error("[página]", name, err.kind, err.status, err.message);
-    el.replaceChildren(stateBox(err.kind === "network" ? "Sem conexão com o servidor. Verifique sua internet." : "Não foi possível carregar esta página agora.",
-      "Tentar novamente", () => render(name, arg, params, el)));
+    el.replaceChildren(errorStateBox(err, () => render(name, arg, params, el)));
   }
 }

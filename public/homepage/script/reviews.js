@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { h, safeUrl, stateBox, skeletons } from "./utils.js";
+import { h, safeUrl, stateBox, errorStateBox, skeletons } from "./utils.js";
 
 const box = () => document.getElementById("reviews");
 
@@ -22,6 +22,6 @@ export async function loadReviews() {
     el.replaceChildren(...(list.length ? list.slice(0, 3).map(card) : [stateBox("Ainda não há avaliações. Seja o primeiro a compartilhar sua experiência!")]));
   } catch (err) {
     console.error("[avaliacoes]", err.kind, err.status, err.message);
-    el.replaceChildren(stateBox("Não foi possível carregar as avaliações agora.", "Tentar novamente", loadReviews));
+    el.replaceChildren(errorStateBox(err, loadReviews));
   }
 }

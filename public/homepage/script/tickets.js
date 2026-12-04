@@ -1,12 +1,13 @@
 import { api } from "./api.js";
 import { ROUTES } from "./config.js";
-import { h, safeUrl, parseDate, longWhen, stateBox } from "./utils.js";
+import { h, safeUrl, parseDate, longWhen, stateBox, errorStateBox } from "./utils.js";
 
 export function ticketCard(t) {
   const d = parseDate(t.inicio), img = safeUrl(t.imagem_url), qr = safeUrl(t.qr_url); // QR só se o backend autorizar
   return h("article", { class: "tk" },
     img ? h("img", { src: img, alt: `Imagem de ${t.titulo}` }) : h("div", { class: "tk__ph" }),
     h("div", { class: "tk__i" },
+      h("img", { class: "tk__logo", src: "/img/verve-hall-logo-dark.png", srcset: "/img/verve-hall-logo-dark.png 1x, /img/verve-hall-logo-dark@2x.png 2x", width: "88", height: "48", alt: "Verve Hall" }),
       h("span", { class: "ok" }, t.status === "confirmada" ? "Ingresso confirmado" : String(t.status || "").toUpperCase()),
       h("h3", {}, t.titulo),
       d ? h("span", {}, longWhen(d)) : null,
@@ -27,6 +28,6 @@ export async function loadTickets() {
     el.replaceChildren(t ? ticketCard(t) : stateBox("Você ainda não tem ingressos.", "Explorar eventos", () => (location.hash = "#/eventos")));
   } catch (err) {
     console.error("[ingressos]", err.kind, err.status, err.message);
-    el.replaceChildren(stateBox("Não foi possível carregar seus ingressos agora.", "Tentar novamente", loadTickets));
+    el.replaceChildren(errorStateBox(err, loadTickets));
   }
 }

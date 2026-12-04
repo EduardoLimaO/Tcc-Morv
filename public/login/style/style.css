@@ -49,6 +49,11 @@ body {
   object-fit: contain;
 }
 
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
 .topbar-icons {
   display: flex;
   gap: 14px;

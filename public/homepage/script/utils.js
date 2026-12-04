@@ -12,6 +12,7 @@ const P = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  alert: '<path d="M12 3 2.8 19a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L12 3z"/><path d="M12 9v4m0 4h.01"/>',
   ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',
   tt: '<path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/>',
   yt: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>'
@@ -54,4 +55,16 @@ export function toast(msg) {
 export const stateBox = (msg, actionLabel, onAction) =>
   h("div", { class: "state" }, h("p", {}, msg),
     actionLabel ? h("button", { class: "btn btn--o", type: "button", onclick: onAction }, actionLabel) : null);
+const errorMessage = (err) => {
+  if (err?.kind === "network") return "Sem conexão com o servidor. Verifique a internet e tente novamente.";
+  if (err?.status >= 500) return `Servidor indisponível (HTTP ${err.status}). Tente novamente em instantes.`;
+  if (err?.kind === "invalid" && err?.status === 404) return "Servidor indisponível: endpoint não encontrado (HTTP 404).";
+  if (err?.kind === "http") return `A API retornou um erro HTTP ${err.status || "inesperado"}.`;
+  return `Resposta inválida do servidor${err?.status ? ` (HTTP ${err.status})` : ""}.`;
+};
+export const errorStateBox = (err, onRetry) =>
+  h("div", { class: "state error-state", role: "alert" },
+    withIcon("alert", "error-icon"),
+    h("p", {}, errorMessage(err)),
+    h("button", { class: "btn btn--o", type: "button", onclick: onRetry }, "Tentar novamente"));
 export const skeletons = (n) => Array.from({ length: n }, () => h("div", { class: "skel", "aria-hidden": "true" }));

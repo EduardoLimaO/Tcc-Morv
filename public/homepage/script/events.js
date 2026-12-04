@@ -1,6 +1,6 @@
 import { api } from "./api.js";
 import { ROUTES, CATEGORIES } from "./config.js";
-import { h, withIcon, safeUrl, parseDate, dayMonth, longWhen, brl, toast, stateBox, skeletons } from "./utils.js";
+import { h, withIcon, safeUrl, parseDate, dayMonth, longWhen, brl, toast, stateBox, errorStateBox, skeletons } from "./utils.js";
 
 const box = () => document.getElementById("events");
 const catLabel = (slug) => CATEGORIES.find((c) => c.slug === slug)?.label || slug || "Evento";
@@ -64,10 +64,7 @@ export async function loadEvents(filters) {
       : [stateBox(Object.values(filters).some(Boolean) ? "Nenhum evento encontrado para esses filtros." : "Nenhum evento disponível no momento.")]));
   } catch (err) {
     if (my !== token) return;
-    const msg = err.kind === "network" ? "Não conseguimos conectar ao servidor. Verifique sua conexão."
-      : err.kind === "invalid" ? "Não foi possível carregar os eventos agora. Tente novamente em instantes."
-      : "Algo deu errado ao buscar os eventos.";
     console.error("[eventos]", err.kind, err.status, err.message); // detalhe técnico só no console
-    el.replaceChildren(stateBox(msg, "Tentar novamente", () => loadEvents(filters)));
+    el.replaceChildren(errorStateBox(err, () => loadEvents(filters)));
   }
 }
